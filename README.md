@@ -6,6 +6,10 @@ L'application importe les notes, les absences et les connexions à la plateforme
 
 **Technologies :** Laravel 12, Filament 3, MySQL 8, ApexCharts, Laravel Excel.
 
+## Installation rapide sous Windows
+
+Avec l'archive complète (dossier `vendor` inclus) ou après `composer install` : démarrer MySQL, puis double-cliquer sur `demarrer.bat`. Il prépare `.env`, la base et les données fictives, puis ouvre l'application. `nouvelles-donnees.bat` efface la base et recrée les données à la date du jour.
+
 ## Installation
 
 Il faut PHP 8.2 ou plus récent, Composer et MySQL 8. Laragon et XAMPP conviennent. Les extensions PHP `intl`, `zip`, `gd`, `mbstring` et `pdo_mysql` doivent être actives. Avec XAMPP, retirer le `;` devant `extension=intl`, `extension=zip` et `extension=gd` dans `php.ini`. Node.js n'est pas nécessaire.

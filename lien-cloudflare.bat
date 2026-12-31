@@ -6,8 +6,13 @@ cd /d "%~dp0"
 where php >nul 2>nul
 if errorlevel 1 goto nophp
 if not exist artisan goto nofolder
-if not exist .env goto noenv
 if not exist vendor\autoload.php goto novendor
+php outils\verifier.php >nul 2>nul
+if errorlevel 1 php outils\verifier.php --activer >nul 2>nul
+if exist storage\app\php-ini\extensions.ini set "PHP_INI_SCAN_DIR=%~dp0storage\app\php-ini"
+php outils\verifier.php
+if errorlevel 1 goto end
+if not exist .env goto noenv
 findstr /c:"trustProxies" bootstrap\app.php >nul
 if errorlevel 1 goto old
 
@@ -54,7 +59,7 @@ goto end
 echo ERREUR : placez ce fichier dans le dossier du projet, a cote du fichier "artisan".
 goto end
 :noenv
-echo ERREUR : le fichier .env manque. Suivez l'installation du README.
+echo ERREUR : le fichier .env manque. Lancez d'abord demarrer.bat.
 goto end
 :novendor
 echo ERREUR : lancez d'abord "composer install".

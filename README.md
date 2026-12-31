@@ -91,6 +91,32 @@ php artisan migrate:fresh --seed
 php artisan db:seed --class=DemoSeeder
 ```
 
+## Lien public temporaire avec Cloudflare
+
+L'application a besoin de PHP et de MySQL : elle tourne sur votre ordinateur, et Cloudflare Tunnel lui donne une adresse `https://….trycloudflare.com`. C'est gratuit et sans compte.
+
+1. Installer `cloudflared` une seule fois (Windows) :
+
+```bash
+winget install --id Cloudflare.cloudflared
+```
+
+2. Dans `.env`, mettre `APP_DEBUG=false`, puis lancer l'application :
+
+```bash
+php artisan serve
+```
+
+3. Dans un **deuxième** terminal, ouvrir le tunnel en remplaçant l'adresse par celle de la personne invitée :
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8000 --allowed-mail invite@example.com
+```
+
+Le lien s'affiche dans ce terminal. La personne invitée reçoit un code par e-mail pour entrer. Sans `--allowed-mail`, toute personne ayant le lien peut se connecter, car les mots de passe de démonstration sont publics.
+
+Le lien marche tant que l'ordinateur et les deux terminaux restent ouverts. Il change à chaque lancement.
+
 ## Où se trouve chaque exigence
 
 | Exigence | Page |

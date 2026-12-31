@@ -109,4 +109,16 @@ class AccessTest extends TestCase
         $this->assertTrue($this->responsable->can('delete', $this->teacher));
         $this->assertFalse($this->teacher->can('delete', User::factory()->create()));
     }
+
+    public function test_links_use_https_behind_a_local_tunnel(): void
+    {
+        $server = ['HTTP_X_FORWARDED_PROTO' => 'https'];
+
+        $this->call('GET', 'http://demo.example.com/login', server: $server + ['REMOTE_ADDR' => '127.0.0.1'])
+            ->assertOk()->assertSee('https://demo.example.com/css/', false);
+
+        // Un client distant ne peut pas imposer cet en-tête.
+        $this->call('GET', 'http://demo.example.com/login', server: $server + ['REMOTE_ADDR' => '203.0.113.9'])
+            ->assertOk()->assertDontSee('https://demo.example.com/css/', false);
+    }
 }

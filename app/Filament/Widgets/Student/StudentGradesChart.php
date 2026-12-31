@@ -25,8 +25,8 @@ class StudentGradesChart extends StudentChart
             'colors' => $this->studentAndClassColors(),
             'xaxis' => ['categories' => array_map(fn ($i) => $labels[$i], $kept)],
             'yaxis' => ['min' => 0, 'max' => 20, 'tickAmount' => 4, 'decimalsInFloat' => 0],
-            'stroke' => ['width' => 2, 'curve' => 'straight'],
-            'markers' => ['size' => 4],
+            'stroke' => ['width' => 3, 'curve' => 'monotoneCubic'],
+            'markers' => ['size' => 4, 'strokeWidth' => 0, 'hover' => ['size' => 7]],
         ];
     }
 }

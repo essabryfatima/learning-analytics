@@ -18,6 +18,7 @@ copy .env.example .env >nul
 php artisan key:generate --force >nul
 :envok
 php artisan config:clear >nul
+php artisan view:clear >nul
 
 echo Preparation de la base de donnees...
 php artisan migrate --seed --force

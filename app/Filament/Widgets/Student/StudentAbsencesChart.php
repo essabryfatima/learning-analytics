@@ -20,11 +20,11 @@ class StudentAbsencesChart extends StudentChart
                 ['name' => 'Non justifiées', 'data' => $this->trends()->absentHours($this->record->id, $weeks, false)],
                 ['name' => 'Justifiées', 'data' => $this->trends()->absentHours($this->record->id, $weeks, true)],
             ],
-            'colors' => [self::SERIES[1], '#a1a1aa'],
+            'colors' => [self::SERIES[1], '#8aa6aa'],
             'xaxis' => ['categories' => $this->trends()->labels($weeks), 'tickAmount' => 6],
             'yaxis' => ['min' => 0, 'forceNiceScale' => true, 'decimalsInFloat' => 0],
             'stroke' => ['width' => 1, 'colors' => ['transparent']],
-            'plotOptions' => ['bar' => ['columnWidth' => '45%', 'borderRadius' => 3]],
+            'plotOptions' => ['bar' => ['columnWidth' => '45%', 'borderRadius' => 5]],
         ];
     }
 }

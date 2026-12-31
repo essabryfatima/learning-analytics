@@ -22,17 +22,17 @@ class RiskDistributionChart extends AnalyticsChart
         if ($counts->has('non_evalue')) {
             $series[] = $counts['non_evalue'];
             $labels[] = 'Non évalué';
-            $colors[] = '#a1a1aa';
+            $colors[] = '#7f8bbd';
         }
 
         return [
-            'chart' => ['type' => 'donut', 'height' => 285],
+            'chart' => ['type' => 'donut', 'height' => 330],
             'series' => array_sum($series) > 0 ? $series : [],
             'labels' => $labels,
             'colors' => $colors,
-            'stroke' => ['width' => 2, 'colors' => ['transparent']],
-            'legend' => ['position' => 'bottom', 'horizontalAlign' => 'center'],
-            'plotOptions' => ['pie' => ['donut' => ['size' => '68%', 'labels' => [
+            'stroke' => ['width' => 4, 'colors' => ['transparent']],
+            'legend' => ['position' => 'bottom', 'fontSize' => '14px', 'itemMargin' => ['vertical' => 5]],
+            'plotOptions' => ['pie' => ['donut' => ['size' => '78%', 'labels' => [
                 'show' => true, 'total' => ['show' => true, 'label' => 'Étudiants'],
             ]]]],
         ];
@@ -41,7 +41,11 @@ class RiskDistributionChart extends AnalyticsChart
     protected function extraJsOptions(): ?RawJs
     {
         return RawJs::make(<<<'JS'
-        { legend: { formatter: (name, o) => name + ' : ' + o.w.globals.series[o.seriesIndex] } }
+        { legend: { formatter: (name, o) => {
+            const total = o.w.globals.series.reduce((a, b) => a + b, 0)
+            const n = o.w.globals.series[o.seriesIndex]
+            return name + ' : <b>' + n + '</b>' + (total ? ' <i>' + (100 * n / total).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %</i>' : '')
+        } } }
         JS);
     }
 }

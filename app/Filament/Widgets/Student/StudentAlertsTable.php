@@ -23,7 +23,7 @@ class StudentAlertsTable extends TableWidget
             ->columns([
                 TextColumn::make('raised_on')->label('Date')->date('d/m/Y')->sortable(),
                 TextColumn::make('type')->label('Type')->badge(),
-                TextColumn::make('level')->label('Niveau')->badge(),
+                TextColumn::make('level')->label('Niveau')->badge()->extraAttributes(['class' => 'la-niveau']),
                 TextColumn::make('status')->label('Suivi')->badge()
                     ->tooltip(fn (RiskAlert $record) => $record->follow_up_note),
             ])

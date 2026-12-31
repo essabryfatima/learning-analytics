@@ -35,7 +35,9 @@ class TopFactorsChart extends AnalyticsChart
                 'labels' => ['show' => false],
             ],
             'yaxis' => ['labels' => ['maxWidth' => 190]],
-            'plotOptions' => ['bar' => ['horizontal' => true, 'barHeight' => '55%', 'borderRadius' => 3, 'dataLabels' => ['position' => 'top']]],
+            'colors' => [self::SERIES[2]],
+            'fill' => $this->gradient('#8b5cf6', 'horizontal'),
+            'plotOptions' => ['bar' => ['horizontal' => true, 'barHeight' => '26%', 'borderRadius' => 5, 'dataLabels' => ['position' => 'top']]],
             'dataLabels' => ['enabled' => true, 'textAnchor' => 'start', 'offsetX' => 18, 'style' => ['fontSize' => '12px', 'colors' => ['#71717a']]],
         ];
     }

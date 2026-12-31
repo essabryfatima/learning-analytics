@@ -10,7 +10,7 @@
             @else
                 <div class="la-risk">
                     <div class="la-score">
-                        <div class="la-score-value">{{ RiskColumns::score($risk->score) }} <small>/100</small></div>
+                        <div class="la-score-value"><span data-compter>{{ RiskColumns::score($risk->score) }}</span> <small>/100</small></div>
                         @if ($risk->level)
                             <x-filament::badge :color="$risk->level->getColor()" :icon="$risk->level->getIcon()">{{ $risk->level->getLabel() }}</x-filament::badge>
                             <div class="la-scale" role="img" aria-label="Score {{ $risk->score }} sur 100. Moyen à partir de {{ $config->mediumThreshold }}, élevé à partir de {{ $config->highThreshold }}.">

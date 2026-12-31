@@ -34,7 +34,7 @@ class RiskHistoryChart extends AnalyticsChart
             'xaxis' => ['categories' => $dates->map(fn ($d) => now()->parse($d)->translatedFormat('j M'))->all(), 'tickAmount' => 6],
             'yaxis' => ['min' => 0, 'forceNiceScale' => true, 'decimalsInFloat' => 0],
             'stroke' => ['width' => 1, 'colors' => ['transparent']],
-            'plotOptions' => ['bar' => ['columnWidth' => '60%', 'borderRadius' => 3]],
+            'plotOptions' => ['bar' => ['columnWidth' => '50%', 'borderRadius' => 5, 'borderRadiusApplication' => 'around', 'borderRadiusWhenStacked' => 'all']],
         ];
     }
 }

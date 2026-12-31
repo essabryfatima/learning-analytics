@@ -43,9 +43,9 @@ enum RiskLevel: string implements HasColor, HasIcon, HasLabel
     public function hex(): string
     {
         return match ($this) {
-            self::Low => '#0aac23',
-            self::Medium => '#fbb315',
-            self::High => '#dc3c3d',
+            self::Low => '#1fb583',
+            self::Medium => '#f39a2b',
+            self::High => '#f4556a',
         };
     }
 

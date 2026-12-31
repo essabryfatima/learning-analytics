@@ -42,10 +42,13 @@ class RiskColumns
             TextColumn::make('risk_level')
                 ->label('Niveau')
                 ->badge()
-                ->state(fn (Student $record) => $analyses()[$record->id]->risk->level ?? 'Non évalué'),
+                ->state(fn (Student $record) => $analyses()[$record->id]->risk->level ?? 'Non évalué')
+                ->extraAttributes(['class' => 'la-niveau']),
             TextColumn::make('risk_score')
                 ->label('Score')
                 ->state(fn (Student $record) => self::score($analyses()[$record->id]->risk->score))
+                ->weight('semibold')
+                ->extraAttributes(fn (Student $record) => self::gauge($analyses()[$record->id])) // jauge animée sous le score
                 ->alignEnd()
                 ->sortable(query: $sortable(fn (StudentAnalysis $a) => $a->risk->score)),
             $indicator(RiskFactor::Average, 'Moyenne'),
@@ -55,7 +58,16 @@ class RiskColumns
                 ->state(fn (Student $record) => $analyses()[$record->id]->risk->explanation())
                 ->wrap()
                 ->size('sm')
-                ->extraAttributes(['style' => 'min-width:18rem']),
+                ->extraAttributes(['style' => 'min-width:16rem']),
+        ];
+    }
+
+    /** @return array<string, string> */
+    private static function gauge(StudentAnalysis $analysis): array
+    {
+        return $analysis->risk->score === null ? [] : [
+            'class' => 'la-jauge',
+            'style' => '--part:'.round($analysis->risk->score, 1).';--teinte:'.($analysis->risk->level?->hex() ?? '#7f8bbd'),
         ];
     }
 

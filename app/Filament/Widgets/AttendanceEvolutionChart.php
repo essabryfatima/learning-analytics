@@ -24,9 +24,10 @@ class AttendanceEvolutionChart extends AnalyticsChart
             'series' => $this->seriesOrEmpty([['name' => 'Assiduité', 'data' => $data]]),
             'xaxis' => ['categories' => $this->trends()->labels($weeks), 'tickAmount' => 6],
             'yaxis' => ['min' => max(0, floor(($lowest - 5) / 10) * 10), 'max' => 100, 'tickAmount' => 4, 'decimalsInFloat' => 0],
-            'stroke' => ['width' => 2, 'curve' => 'straight'],
-            'fill' => ['type' => 'solid', 'opacity' => 0.12],
-            'annotations' => ['yaxis' => $rule ? [$this->threshold($rule->start, 'Seuil de début', '#a1a1aa')] : []],
+            'colors' => [self::SERIES[1]],
+            'stroke' => ['width' => 3, 'curve' => 'monotoneCubic'],
+            'fill' => $this->gradient(self::SERIES[1], endOpacity: 0.03),
+            'annotations' => ['yaxis' => $rule ? [$this->threshold($rule->start, 'Seuil de début', '#8b96cf')] : []],
         ];
     }
 }

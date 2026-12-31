@@ -58,7 +58,7 @@ class AtRiskStudents extends Page implements HasTable
                 // Ce filtre choisit les données analysées ; la requête en tient déjà compte.
                 Filter::make('context')
                     ->form([
-                        Grid::make(['sm' => 2, 'lg' => 6])->schema([
+                        Grid::make(['sm' => 2, 'lg' => 3])->schema([
                             Select::make('level')->label('Niveau')->live()
                                 ->options(['a_risque' => 'Moyen et élevé', RiskLevel::High->value => 'Élevé', RiskLevel::Medium->value => 'Moyen', 'tous' => 'Tous les étudiants'])
                                 ->default('a_risque')->selectablePlaceholder(false),

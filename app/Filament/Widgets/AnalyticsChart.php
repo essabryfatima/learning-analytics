@@ -23,8 +23,8 @@ abstract class AnalyticsChart extends ApexChartWidget
 {
     use InteractsWithPageFilters;
 
-    /** Ordre fixe des séries, contrôlé pour la distinction daltonienne. */
-    protected const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+    /** Ordre fixe des séries, contrôlé pour la distinction daltonienne. Rouge, orange et vert restent réservés au risque. */
+    protected const SERIES = ['#14a8a6', '#8b5cf6', '#e23cc4', '#4f8df7', '#c026d3', '#0891b2', '#a855f7', '#2dd4bf'];
 
     public ?string $renderedHash = null;
 
@@ -46,12 +46,13 @@ abstract class AnalyticsChart extends ApexChartWidget
                 'fontFamily' => 'inherit',
                 'toolbar' => ['show' => false],
                 'zoom' => ['enabled' => false],
-                'animations' => ['enabled' => false],
+                // Activées ou non par public/js/animations.js, selon les préférences de l'utilisateur.
+                'animations' => ['speed' => 1400, 'animateGradually' => ['delay' => 160], 'dynamicAnimation' => ['speed' => 600]],
             ],
             'colors' => self::SERIES,
             'dataLabels' => ['enabled' => false],
-            'grid' => ['borderColor' => 'rgba(128,128,128,0.18)', 'strokeDashArray' => 0],
-            'legend' => ['position' => 'top', 'horizontalAlign' => 'left', 'fontSize' => '13px'],
+            'grid' => ['borderColor' => 'rgba(120,200,205,0.18)', 'strokeDashArray' => 0],
+            'legend' => ['position' => 'top', 'horizontalAlign' => 'left', 'fontSize' => '13px', 'markers' => ['size' => 6]],
             'noData' => ['text' => 'Aucune donnée pour ces filtres', 'style' => ['fontSize' => '14px']],
         ], $this->chart());
     }
@@ -120,6 +121,15 @@ abstract class AnalyticsChart extends ApexChartWidget
         }
 
         return [];
+    }
+
+    /** Remplissage en dégradé, de la couleur de la série vers la couleur donnée. */
+    protected function gradient(string $to, string $direction = 'vertical', float $endOpacity = 1): array
+    {
+        return ['type' => 'gradient', 'gradient' => [
+            'type' => $direction, 'gradientToColors' => [$to], 'stops' => [0, 100],
+            'opacityFrom' => $endOpacity < 1 ? 0.55 : 1, 'opacityTo' => $endOpacity,
+        ]];
     }
 
     /** Ligne de seuil horizontale avec son libellé. */

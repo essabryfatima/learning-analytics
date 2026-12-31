@@ -24,7 +24,7 @@ class RiskByClassChart extends AnalyticsChart
             'colors' => array_map(fn (RiskLevel $l) => $l->hex(), $levels),
             'xaxis' => ['categories' => $classes->keys()->all()],
             'stroke' => ['show' => false],
-            'plotOptions' => ['bar' => ['horizontal' => true, 'barHeight' => '55%', 'borderRadius' => 3]],
+            'plotOptions' => ['bar' => ['horizontal' => true, 'barHeight' => '34%', 'borderRadius' => 5, 'borderRadiusApplication' => 'around', 'borderRadiusWhenStacked' => 'all']],
         ];
     }
 }

@@ -58,7 +58,7 @@ class RiskAlertResource extends Resource
                         ->orWhere('student_number', 'like', "%{$search}%")))
                     ->url(fn (RiskAlert $record) => StudentResource::getUrl('view', ['record' => $record->student])),
                 TextColumn::make('type')->label('Type')->badge(),
-                TextColumn::make('level')->label('Niveau')->badge()
+                TextColumn::make('level')->label('Niveau')->badge()->extraAttributes(['class' => 'la-niveau'])
                     ->description(fn (RiskAlert $record) => $record->previous_level ? 'Avant : '.mb_strtolower($record->previous_level->getLabel()) : 'Premier classement'),
                 TextColumn::make('score')->label('Score')->numeric(1, ',', ' ')->alignEnd()->sortable()
                     ->description(fn (RiskAlert $record) => $record->previous_score === null ? null

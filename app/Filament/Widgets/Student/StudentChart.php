@@ -31,6 +31,6 @@ abstract class StudentChart extends AnalyticsChart
     /** Colonnes de la légende : l'étudiant en couleur, la classe en gris de référence. */
     protected function studentAndClassColors(): array
     {
-        return [self::SERIES[0], '#a1a1aa'];
+        return [self::SERIES[0], '#8aa6aa'];
     }
 }

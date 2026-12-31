@@ -35,7 +35,7 @@ class PerformanceMapChart extends AnalyticsChart
             'colors' => array_map(fn (RiskLevel $l) => $l->hex(), $levels),
             'xaxis' => ['type' => 'numeric', 'min' => $min, 'max' => 100, 'tickAmount' => (100 - $min) / 10, 'title' => ['text' => 'Assiduité (%)']],
             'yaxis' => ['min' => 0, 'max' => 20, 'tickAmount' => 4, 'decimalsInFloat' => 0, 'title' => ['text' => 'Moyenne /20']],
-            'markers' => ['size' => 6, 'strokeWidth' => 1, 'shape' => ['triangle', 'square', 'circle']],
+            'markers' => ['size' => 6, 'strokeWidth' => 0, 'hover' => ['size' => 9], 'shape' => ['triangle', 'square', 'circle']],
         ];
     }
 

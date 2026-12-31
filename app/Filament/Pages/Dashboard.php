@@ -47,19 +47,29 @@ class Dashboard extends BaseDashboard
         return ['default' => 1, 'lg' => 2, 'xl' => 3];
     }
 
+    /** Les indicateurs clés passent au-dessus des filtres, mais les suivent comme les autres blocs. */
+    protected function getHeaderWidgets(): array
+    {
+        return [Widgets\KpiOverview::class];
+    }
+
+    public function getWidgetData(): array
+    {
+        return ['filters' => $this->filters];
+    }
+
     public function getWidgets(): array
     {
         return [
-            Widgets\KpiOverview::class,
+            Widgets\AverageEvolutionChart::class,
             Widgets\RiskDistributionChart::class,
             Widgets\RiskByClassChart::class,
             Widgets\TopFactorsChart::class,
-            Widgets\PriorityStudentsTable::class,
             Widgets\PerformanceMapChart::class,
-            Widgets\AverageEvolutionChart::class,
             Widgets\AttendanceEvolutionChart::class,
             Widgets\EngagementChart::class,
             Widgets\RiskHistoryChart::class,
+            Widgets\PriorityStudentsTable::class,
         ];
     }
 

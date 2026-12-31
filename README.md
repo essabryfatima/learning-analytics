@@ -201,7 +201,13 @@ php artisan test
 | `app/Exports` | Fichiers Excel et CSV |
 | `app/Filament` | Pages, formulaires, graphiques |
 | `app/Policies` | Droits par rôle |
+| `public/css/analytics.css` | Couleurs, cartes et animations de l'interface |
+| `public/js/animations.js` | Comptage des chiffres et fond animé |
 | `docs` | Conception et scénario de soutenance |
+
+## Interface
+
+Thème sombre par défaut ; le thème clair se choisit dans le menu du compte, en haut à droite. Les animations concernent seulement l'affichage : les chiffres finissent toujours sur la valeur calculée par le serveur. Elles sont désactivées si le système demande de réduire les animations.
 
 ## Limites
 

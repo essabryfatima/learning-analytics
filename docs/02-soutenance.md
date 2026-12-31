@@ -18,7 +18,7 @@ php artisan serve
 
 ## Démonstration
 
-1. **Tableau de bord** (`responsable@demo.test`). Présenter les indicateurs, puis filtrer par classe : les chiffres et les graphiques changent.
+1. **Tableau de bord** (`responsable@demo.test`). Présenter le bandeau des indicateurs, puis filtrer par classe : les chiffres, les anneaux et les graphiques changent.
 2. **Étudiants à risque.** Montrer les facteurs affichés pour chaque étudiant, puis exporter la liste.
 3. **Fiche du premier étudiant de la liste.** Lire l'explication du score : mesure, seuils, gravité, points. La somme des points donne le score. Montrer ensuite l'évolution du risque et les recommandations.
 4. **Imports CSV.** Importer `storage/app/demo/notes_avec_erreurs.csv` en simulation : 1 ligne correcte, 6 rejetées, chacune avec sa raison. Importer ensuite `notes_valides.csv`, puis le réimporter : les lignes sont mises à jour, sans doublon.
@@ -45,6 +45,9 @@ C'est la pente des notes sur 30 jours. Chaque module est comparé à lui-même, 
 
 **Si les règles changent, l'historique change-t-il ?**
 Non. Chaque évaluation est enregistrée avec sa date et les règles appliquées ce jour-là.
+
+**Comment sont faites les animations ?**
+En CSS et avec un petit fichier JavaScript (`public/js/animations.js`), sans Node.js ni bibliothèque ajoutée. Les graphiques utilisent les animations d'ApexCharts. Aucun calcul n'est fait dans le navigateur.
 
 **Comment les données sont-elles protégées ?**
 Les droits sont vérifiés côté serveur et les requêtes sont limitées aux classes de l'enseignant. Des tests automatiques le contrôlent.

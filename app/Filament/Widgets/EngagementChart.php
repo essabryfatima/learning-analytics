@@ -23,7 +23,8 @@ class EngagementChart extends AnalyticsChart
             'series' => array_sum($data) > 0 ? [['name' => 'Connexions par étudiant', 'data' => $data]] : [],
             'xaxis' => ['categories' => $this->trends()->labels($weeks), 'tickAmount' => 6],
             'yaxis' => ['min' => 0, 'decimalsInFloat' => 1],
-            'plotOptions' => ['bar' => ['columnWidth' => '60%', 'borderRadius' => 3, 'borderRadiusApplication' => 'end']],
+            'fill' => $this->gradient('#0b6f78'),
+            'plotOptions' => ['bar' => ['columnWidth' => '60%', 'borderRadius' => 5, 'borderRadiusApplication' => 'end']],
         ];
     }
 }

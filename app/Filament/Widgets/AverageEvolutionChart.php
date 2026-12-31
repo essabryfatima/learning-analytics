@@ -28,14 +28,14 @@ class AverageEvolutionChart extends AnalyticsChart
         $kept = array_values(array_filter(array_keys($labels), fn (int $i) => collect($series)->contains(fn ($s) => $s['data'][$i] !== null)));
 
         return [
-            'chart' => ['type' => 'line', 'height' => 285],
+            'chart' => ['type' => 'line', 'height' => 330, 'dropShadow' => ['enabled' => true, 'top' => 6, 'blur' => 6, 'opacity' => 0.35]],
             'series' => $kept === [] ? [] : array_map(fn ($s) => [
                 'name' => $s['name'], 'data' => array_map(fn (int $i) => $s['data'][$i], $kept),
             ], $series),
             'xaxis' => ['categories' => array_map(fn (int $i) => $labels[$i], $kept)],
             'yaxis' => ['min' => 0, 'max' => 20, 'tickAmount' => 4, 'decimalsInFloat' => 0],
-            'stroke' => ['width' => 2, 'curve' => 'straight'],
-            'markers' => ['size' => 4],
+            'stroke' => ['width' => 3, 'curve' => 'monotoneCubic'],
+            'markers' => ['size' => 4, 'strokeWidth' => 0, 'hover' => ['size' => 7]],
         ];
     }
 }

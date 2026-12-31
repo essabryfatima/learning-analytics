@@ -172,3 +172,10 @@ php artisan test
 - Les rapports sont au format Excel ou CSV, pas PDF.
 
 En ligne, mettre `APP_ENV=production` et `APP_DEBUG=false`, et ne pas charger les données de démonstration.
+
+## Contributions
+
+Projet du groupe 5, réalisé par Fatima ES-SABRY et Aya EL HATAB dans le cadre du Master Systèmes Intelligents pour l'Éducation.
+
+- **Fatima ES-SABRY** : cahier des charges détaillé, exigences du projet, gestion du dépôt GitHub.
+- **Claude (assistant IA)** : conception technique, code, tests et documentation, à partir de ces exigences.

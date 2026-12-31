@@ -2,21 +2,25 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Support\InitialsAvatarProvider;
+use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets;
+use Filament\Support\Enums\MaxWidth;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -25,21 +29,36 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
+            ->path('')
             ->login()
+            ->profile(isSimple: false)
+            ->brandName('Learning Analytics')
+            ->favicon(asset('favicon.svg'))
+            ->font('Inter', asset('css/inter.css'), LocalFontProvider::class)
+            ->maxContentWidth(MaxWidth::Full)
+            ->defaultAvatarProvider(InitialsAvatarProvider::class)
+            ->sidebarCollapsibleOnDesktop()
+            ->navigationGroups(['Pilotage', 'Données', 'Administration'])
+            ->plugin(FilamentApexChartsPlugin::make())
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn () => new HtmlString(
+                '<link rel="stylesheet" href="'.asset('css/analytics.css').'?v='.filemtime(public_path('css/analytics.css')).'">',
+            ))
+            // Sur mobile, le menu recouvre la page : il démarre toujours fermé.
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString(
+                "<script>if (window.innerWidth < 1024) localStorage.setItem('isOpen', 'false')</script>",
+            ))
+            ->renderHook(PanelsRenderHook::CONTENT_START, fn () => view('filament.partials.demo-banner'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Blue,
+                'success' => Color::Green,
+                'warning' => Color::Amber,
+                'danger' => Color::Red,
+                'info' => Color::Sky,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
-            ->pages([
-                Pages\Dashboard::class,
-            ])
+            // Nécessaire même si les pages listent leurs widgets : Livewire les retrouve ainsi par leur nom.
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
-            ->widgets([
-                Widgets\AccountWidget::class,
-                Widgets\FilamentInfoWidget::class,
-            ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

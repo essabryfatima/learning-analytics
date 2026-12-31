@@ -1,7 +1,3 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+// Le panneau Filament est servi à la racine : voir App\Providers\Filament\AdminPanelProvider.

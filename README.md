@@ -1,59 +1,168 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Learning Analytics : suivi des étudiants et risque de décrochage
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Projet du groupe 5 : Fatima ES-SABRY et Aya EL HATAB.
 
-## About Laravel
+L'application importe les notes, les absences et les connexions à la plateforme, calcule des indicateurs, puis attribue à chaque étudiant un score de risque de 0 à 100. Ce score vient de règles réglables, et chaque point est expliqué à l'écran.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Technologies :** Laravel 12, Filament 3, MySQL 8, ApexCharts, Laravel Excel.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Installation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Il faut PHP 8.2 ou plus récent, Composer et MySQL 8. Laragon et XAMPP conviennent. Les extensions PHP `intl`, `zip`, `gd`, `mbstring` et `pdo_mysql` doivent être actives. Avec XAMPP, retirer le `;` devant `extension=intl`, `extension=zip` et `extension=gd` dans `php.ini`. Node.js n'est pas nécessaire.
 
-## Learning Laravel
+1. Créer la base de données :
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```sql
+CREATE DATABASE learning_analytics CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. Dans le dossier du projet, installer les dépendances :
 
-## Laravel Sponsors
+```bash
+composer install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+3. Copier `.env.example` en `.env`, puis adapter `DB_USERNAME` et `DB_PASSWORD` :
 
-### Premium Partners
+```bash
+cp .env.example .env
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+4. Générer la clé et créer les tables, avec les règles de risque par défaut :
 
-## Contributing
+```bash
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan migrate --seed
+```
 
-## Code of Conduct
+5. Choisir l'une des deux options.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   Avec des données **fictives** de démonstration :
 
-## Security Vulnerabilities
+```bash
+php artisan db:seed --class=DemoSeeder
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Avec de vraies données, créer le premier compte responsable :
 
-## License
+```bash
+php artisan app:create-responsable
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Lancer l'application, puis ouvrir <http://localhost:8000> :
+
+```bash
+php artisan serve
+```
+
+## Comptes de démonstration
+
+Mot de passe de tous les comptes : `password`.
+
+| Compte | Rôle | Accès |
+|---|---|---|
+| `responsable@demo.test` | Responsable pédagogique | Toutes les classes, règles, utilisateurs |
+| `enseignant@demo.test` | Enseignant | Ses classes et ses modules |
+| `enseignant2@demo.test` | Enseignant | Ses classes et ses modules |
+| `enseignant3@demo.test` | Enseignant | Ses classes et ses modules |
+
+Pour repartir de zéro (**efface toute la base**) :
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+```bash
+php artisan db:seed --class=DemoSeeder
+```
+
+## Où se trouve chaque exigence
+
+| Exigence | Page |
+|---|---|
+| Rôles et droits | Connexion, Utilisateurs |
+| Étudiants, classes, modules | Étudiants, Classes, Modules |
+| Import CSV, contrôle des lignes, erreurs | Imports CSV |
+| Moyenne, assiduité, régularité des connexions | Tableau de bord, fiche étudiant |
+| Règles et seuils réglables | Règles de risque |
+| Risque faible, moyen ou élevé avec couleur | Partout |
+| Graphiques par classe et par étudiant | Tableau de bord, fiche étudiant |
+| Filtres classe, module, étudiant, période | Tableau de bord |
+| Liste à risque avec explications, export | Étudiants à risque |
+| Historique des alertes et évolution du risque | Alertes, fiche étudiant |
+| Tendances négatives et recommandations | Étudiants à risque, fiche étudiant |
+| Rapports Excel | Tableau de bord, fiche étudiant |
+| Formules de calcul | Méthodologie |
+
+## Fichiers CSV
+
+Le séparateur (`;`, `,` ou tabulation) et l'encodage (UTF-8 ou Windows) sont détectés. Un modèle de chaque type se télécharge sur la page Imports CSV. Les colonnes entre crochets sont facultatives.
+
+| Type | Colonnes |
+|---|---|
+| Étudiants | `matricule;nom;prenom;classe;[email]` |
+| Notes | `matricule;module;evaluation;note;[coefficient];date` |
+| Absences | `matricule;module;date;heures;[justifiee]` |
+| Connexions | `matricule;date_connexion;[duree_minutes]` |
+
+Les lignes correctes sont enregistrées ; les lignes fausses sont listées avec leur numéro et la raison du rejet. Réimporter un fichier met à jour les données sans créer de doublons. Le mode simulation contrôle un fichier sans rien enregistrer.
+
+Le `DemoSeeder` crée quatre fichiers d'essai dans `storage/app/demo/`, dont un avec des erreurs volontaires.
+
+## Calcul du score
+
+```text
+gravité = 100 × (valeur − début) / (critique − début), bornée entre 0 et 100
+score   = Σ (poids × gravité) / Σ poids
+```
+
+Par défaut : risque faible sous 30, moyen de 30 à moins de 60, élevé à partir de 60. Ces seuils sont des valeurs de départ choisies pour le projet, pas des valeurs validées sur de vrais abandons. Le détail et un exemple calculé sont dans [docs/01-conception.md](docs/01-conception.md).
+
+## Réévaluer le risque
+
+Le calcul se relance depuis l'application ou avec :
+
+```bash
+php artisan risk:evaluate
+```
+
+Il est aussi prévu chaque jour à 5 h 15, si le planificateur de Laravel tourne :
+
+```bash
+php artisan schedule:work
+```
+
+## Tests
+
+Les tests utilisent une base séparée, à créer une fois :
+
+```sql
+CREATE DATABASE learning_analytics_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+```bash
+php artisan test
+```
+
+## Organisation du code
+
+| Dossier | Rôle |
+|---|---|
+| `app/Services/Analytics` | Indicateurs et séries des graphiques |
+| `app/Services/Risk` | Score, évaluations datées, alertes |
+| `app/Services/Import` | Lecture et contrôle des CSV |
+| `app/Exports` | Fichiers Excel et CSV |
+| `app/Filament` | Pages, formulaires, graphiques |
+| `app/Policies` | Droits par rôle |
+| `docs` | Conception et scénario de soutenance |
+
+## Limites
+
+- Le score repère des signaux ; il ne prédit pas un abandon et ne remplace pas l'avis de l'équipe pédagogique.
+- Les connexions ne sont pas liées à un module : le filtre par module ne les change pas.
+- Les rapports sont au format Excel ou CSV, pas PDF.
+
+En ligne, mettre `APP_ENV=production` et `APP_DEBUG=false`, et ne pas charger les données de démonstration.

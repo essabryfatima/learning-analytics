@@ -71,7 +71,8 @@ enum RiskFactor: string implements HasIcon, HasLabel
         };
 
         $sign = in_array($this, [self::GradeTrend, self::LoginChange], true) && $value > 0 ? '+' : '';
-        $separator = $this === self::Average ? '' : ' ';
+        // Espace insécable : l'unité ne passe jamais seule à la ligne.
+        $separator = $this === self::Average ? '' : "\u{00A0}";
 
         return $sign.number_format($value, $decimals, ',', ' ').$separator.$this->unit();
     }

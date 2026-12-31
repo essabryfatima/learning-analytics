@@ -24,7 +24,7 @@ class RiskRuleSeeder extends Seeder
                 "Vérifier l'accès à la plateforme (compte, matériel, connexion) et accompagner la reprise en main."],
             [RiskFactor::GradeTrend, 10, -0.5, -3,
                 'Revoir les dernières évaluations avec l\'étudiant pour repérer les notions non acquises.',
-                "Planifier un point avec les enseignants des modules en baisse et réévaluer la charge de travail."],
+                'Planifier un point avec les enseignants des modules en baisse et réévaluer la charge de travail.'],
             [RiskFactor::LoginChange, 10, -20, -80,
                 'Envoyer un message de relance personnalisé avec les ressources à consulter en priorité.',
                 "Contacter directement l'étudiant : une chute brutale des connexions peut précéder un abandon."],

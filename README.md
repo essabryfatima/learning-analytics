@@ -10,6 +10,12 @@ L'application importe les notes, les absences et les connexions à la plateforme
 
 Il faut PHP 8.2 ou plus récent, Composer et MySQL 8. Laragon et XAMPP conviennent. Les extensions PHP `intl`, `zip`, `gd`, `mbstring` et `pdo_mysql` doivent être actives. Avec XAMPP, retirer le `;` devant `extension=intl`, `extension=zip` et `extension=gd` dans `php.ini`. Node.js n'est pas nécessaire.
 
+Récupérer le projet :
+
+```bash
+git clone https://github.com/essabryfatima/learning-analytics.git
+```
+
 1. Créer la base de données :
 
 ```sql

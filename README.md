@@ -58,6 +58,12 @@ php artisan app:create-responsable
 php artisan serve
 ```
 
+### Autre possibilité : importer la base fournie
+
+Le fichier `database/sql/learning_analytics.sql` contient toutes les tables et les données fictives. Il remplace la commande `php artisan migrate --seed` de l'étape 4 et toute l'étape 5 : dans phpMyAdmin, ouvrir la base vide `learning_analytics`, puis **Importer** ce fichier.
+
+Ses dates s'arrêtent au 31/12/2026. Pour une démonstration plus tard, recréer plutôt les données le jour même avec le `DemoSeeder`.
+
 ## Comptes de démonstration
 
 Mot de passe de tous les comptes : `password`.

@@ -95,6 +95,8 @@ php artisan db:seed --class=DemoSeeder
 
 L'application a besoin de PHP et de MySQL : elle tourne sur votre ordinateur, et Cloudflare Tunnel lui donne une adresse `https://….trycloudflare.com`. C'est gratuit et sans compte.
 
+Sous Windows, double-cliquer sur `lien-cloudflare.bat` fait tout : contrôles, installation de `cloudflared`, serveur et tunnel. Sinon, à la main :
+
 1. Installer `cloudflared` une seule fois (Windows) :
 
 ```bash

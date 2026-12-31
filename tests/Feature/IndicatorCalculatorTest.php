@@ -100,8 +100,14 @@ class IndicatorCalculatorTest extends TestCase
         $this->assertSame(-50.0, $indicators->loginChange); // 2 connexions contre 4
     }
 
-    public function test_grade_trend_needs_three_dates(): void
+    public function test_grade_trend_needs_three_grades_spread_over_three_weeks(): void
     {
+        foreach ([1, 2, 3] as $daysAgo) {
+            $this->grade(5 * $daysAgo, $daysAgo);
+        }
+        $this->assertNull($this->indicators()->gradeTrend);
+        $this->student->grades()->delete();
+
         $this->grade(15, 60);
         $this->grade(13, 30);
         $this->assertNull($this->indicators()->gradeTrend);

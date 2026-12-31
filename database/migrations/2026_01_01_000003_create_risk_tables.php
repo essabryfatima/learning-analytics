@@ -22,7 +22,7 @@ return new class extends Migration
 
         Schema::create('risk_settings', function (Blueprint $table) {
             $table->id();
-            $table->unsignedTinyInteger('medium_threshold')->default(35);
+            $table->unsignedTinyInteger('medium_threshold')->default(30);
             $table->unsignedTinyInteger('high_threshold')->default(60);
             $table->unsignedSmallInteger('window_days')->default(90);
             $table->unsignedTinyInteger('min_active_days')->default(2);

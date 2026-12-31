@@ -92,9 +92,11 @@ class RiskScorerTest extends TestCase
         $this->assertNull((new RiskScorer)->score(new StudentIndicators(10), new RiskConfiguration([]))->level);
     }
 
-    public function test_least_squares_slope(): void
+    public function test_pooled_slope_ignores_differences_between_modules(): void
     {
-        $this->assertEqualsWithDelta(-0.1, Statistics::slope([[0, 15], [10, 14], [20, 13]]), 0.0001);
-        $this->assertNull(Statistics::slope([[5, 10], [5, 12]]));
+        $this->assertEqualsWithDelta(-0.1, Statistics::pooledSlope([[[0, 15], [10, 14], [20, 13]]]), 0.0001);
+        $this->assertNull(Statistics::pooledSlope([[[5, 10], [5, 12]]]));
+        // Deux modules stables, le second plus difficile et évalué plus tard : aucune baisse.
+        $this->assertEqualsWithDelta(0, Statistics::pooledSlope([[[0, 16], [10, 16]], [[30, 8], [40, 8]]]), 0.0001);
     }
 }

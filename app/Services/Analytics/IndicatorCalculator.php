@@ -15,6 +15,11 @@ use Illuminate\Support\Facades\DB;
  */
 class IndicatorCalculator
 {
+    private const TREND_MIN_GRADES = 3;
+
+    /** Écart minimal en jours entre la première et la dernière note pour parler de tendance. */
+    private const TREND_MIN_SPAN = 21;
+
     /**
      * @param  Collection<int, Student>  $students
      * @return array<int, StudentIndicators> indexé par identifiant d'étudiant
@@ -138,17 +143,27 @@ class IndicatorCalculator
         return 100 * $active / $weeks;
     }
 
+    /** Points gagnés ou perdus en 30 jours, à module constant. */
     private function gradeTrend(Collection $grades): ?float
     {
-        if ($grades->pluck('day')->unique()->count() < 3) {
+        // Seuls les modules ayant plusieurs notes renseignent sur une évolution.
+        $modules = $grades->groupBy('module_id')->filter(fn (Collection $g) => $g->pluck('day')->unique()->count() > 1);
+        $used = $modules->flatten(1);
+
+        if ($used->count() < self::TREND_MIN_GRADES) {
             return null;
         }
 
-        $origin = CarbonImmutable::parse($grades->min('day'));
-        $slope = Statistics::slope($grades->map(fn ($g) => [
+        $origin = CarbonImmutable::parse($used->min('day'));
+
+        if ($origin->diffInDays(CarbonImmutable::parse($used->max('day'))) < self::TREND_MIN_SPAN) {
+            return null;
+        }
+
+        $slope = Statistics::pooledSlope($modules->map(fn (Collection $module) => $module->map(fn ($g) => [
             $origin->diffInDays(CarbonImmutable::parse($g->day)),
             (float) $g->score,
-        ])->values()->all());
+        ])->values()->all()));
 
         return $slope === null ? null : $slope * 30;
     }

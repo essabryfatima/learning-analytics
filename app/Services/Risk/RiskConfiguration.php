@@ -15,7 +15,7 @@ final readonly class RiskConfiguration
     /** @param  list<FactorRule>  $rules  règles actives uniquement */
     public function __construct(
         public array $rules,
-        public int $mediumThreshold = 35,
+        public int $mediumThreshold = 30,
         public int $highThreshold = 60,
         public int $windowDays = 90,
         public int $minActiveDays = 2,

@@ -107,8 +107,10 @@ classe. Un étudiant n'est donc pas pénalisé avant la rentrée ni après la fi
   `heures prévues écoulées = volume horaire × jours étudiés / jours de la période de la classe`.
 - **Régularité (%)** : `100 × semaines actives / semaines étudiées`. Une semaine est active si
   l'étudiant s'est connecté au moins N jours distincts (2 par défaut).
-- **Tendance des notes (points/30 jours)** : pente de la régression linéaire des notes, multipliée
-  par 30. Minimum 3 notes à des dates différentes.
+- **Tendance des notes (points/30 jours)** : pente des moindres carrés, multipliée par 30.
+  Chaque module est centré sur sa propre moyenne : `Σ(x − x̄_m)(y − ȳ_m) / Σ(x − x̄_m)²`. On évite
+  ainsi de confondre « module plus difficile » et « baisse ». Il faut au moins 3 notes étalées sur
+  21 jours, dans des modules notés plusieurs fois.
 - **Évolution des connexions (%)** : L derniers jours comparés aux L jours précédents, avec
   `L = min(28, jours / 2)`.
 - **Inactivité (jours)** : jours écoulés depuis la dernière connexion.
@@ -145,7 +147,7 @@ Score = Σ (poids_i × g_i) / Σ poids_i        sur les facteurs actifs et mesur
 - **Contribution** d'un facteur : `poids_i × g_i / Σ poids` ; leur somme redonne le score.
 - **Fiabilité** : poids mesurables / poids actifs. Sous 50 %, l'étudiant est « Non évalué ».
   Une donnée absente n'est jamais remplacée par une valeur inventée.
-- **Niveaux** : faible < 35 ≤ moyen < 60 ≤ élevé.
+- **Niveaux** : faible < 30 ≤ moyen < 60 ≤ élevé.
 - **Règle de vigilance** (désactivable) : un facteur à 100 de gravité impose au moins le niveau
   moyen, pour qu'un signal critique ne soit pas masqué par de bonnes valeurs ailleurs.
 
